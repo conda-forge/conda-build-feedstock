@@ -10,7 +10,7 @@ source:
   sha256: ad52d4d7c5b7937331cc2dda42f79e72605fa151a9392434a3cc52140d5a88bc
 
 build:
-  number: {{ build+100 if python_min == "3.10" else build }}
+  number: {{ build }}
   noarch: python
   script: {{ PYTHON }} -m pip install . --no-deps --no-build-isolation -vv
   entry_points:
@@ -54,13 +54,8 @@ requirements:
     - pkginfo
     - psutil
     - py-lief
-    - py-rattler-build >=0.65.1
-{% if python_min == "3.10" %}
-    - python >=3.10,<3.11
-    - tomli
-{% else %}
+    - py-rattler-build >=0.65.1,<0.77|>=0.81.0  # 0.77.0-0.80.2 hang in run_build()
     - python >={{ python_min }}
-{% endif %}
     - python-libarchive-c
     - pyyaml
     - requests
@@ -71,7 +66,6 @@ requirements:
     - __win         # [win]
   run_constrained:
     - conda-libmamba-solver >=25.11.0
-    - conda-verify >=3.1.0
 
 test:
   imports:
@@ -105,7 +99,7 @@ test:
     - conda-skeleton --help
     - conda-debug --help
   downstreams:
-    - conda-smithy  # [python_min != "3.10" and not osx]
+    - conda-smithy  # [not osx]
 
 about:
   home: https://github.com/conda/conda-build
