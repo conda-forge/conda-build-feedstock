@@ -1,4 +1,4 @@
-{% set version = "26.9.1" %}
+{% set version = "26.11.0" %}
 {% set build = 0 %}
 
 package:
@@ -7,7 +7,7 @@ package:
 
 source:
   url: https://github.com/conda/conda-build/releases/download/{{ version }}/conda-build-{{ version }}.tar.gz
-  sha256: 1d020762b10f357f01e6da6bc5824b4c3f6f80dfb618011b3a3b7ffebe1cf70f
+  sha256: ad52d4d7c5b7937331cc2dda42f79e72605fa151a9392434a3cc52140d5a88bc
 
 build:
   number: {{ build+100 if python_min == "3.10" else build }}
